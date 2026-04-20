@@ -1,35 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 /* ==============================
-   Compassデザインシステム
+   Compass デザインシステム
    Airbnb風：明るく・温かく・信頼感
-============================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+   ============================== */
 
 :root {
-  --brand: #A78BFA;
-  /* 紫系アクセント */
-  --brand-dark: #8B5CF6;
-  --brand-light: #2D1B4E;
-  --teal: #06B6D4;
-  /* アクセント */
-  --text-primary: #F0F4F8;
-  --text-secondary: #A0AEC0;
-  --text-light: #718096;
-  --bg: #0F1419;
-  /* 濃い紺黒 */
-  --bg-soft: #1A202C;
-  /* やや明るい暗色 */
-  --border: #2D3748;
-  /* ダークボーダー */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5), 0 16px 40px rgba(0, 0, 0, 0.4);
+  /* --- 背景 / サーフェス --- */
+  --bg: #FFFFFF;
+  --surface: #FAFAFA;
+  --surface-muted: #F3F4F6;
+  --surface-hover: #F9FAFB;
+
+  /* --- テキスト --- */
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #9CA3AF;
+  --text-inverse: #FFFFFF;
+
+  /* --- ボーダー --- */
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+
+  /* --- ブランド（ローズピンク：温かく信頼感） --- */
+  --brand: #EC4899;
+  --brand-dark: #DB2777;
+  --brand-soft: #FCE7F3;
+
+  /* --- アクセント（アンバー：バッジ・報酬） --- */
+  --accent: #F59E0B;
+  --accent-dark: #D97706;
+  --accent-soft: #FEF3C7;
+
+  /* --- セマンティック --- */
+  --success: #059669;
+  --success-soft: #D1FAE5;
+  --warning: #D97706;
+  --warning-soft: #FEF3C7;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+  --info: #2563EB;
+  --info-soft: #DBEAFE;
+
+  /* --- ランクカラー --- */
+  --rank-gold: #EAB308;
+  --rank-silver: #9CA3AF;
+  --rank-bronze: #B45309;
+  --rank-platinum: #8B5CF6;
+
+  /* --- 影（柔らか） --- */
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 4px 10px rgba(17, 24, 39, 0.06), 0 2px 4px rgba(17, 24, 39, 0.04);
+  --shadow-lg: 0 10px 24px rgba(17, 24, 39, 0.08), 0 4px 8px rgba(17, 24, 39, 0.04);
+  --shadow-xl: 0 20px 40px rgba(17, 24, 39, 0.10), 0 8px 16px rgba(17, 24, 39, 0.06);
+
+  /* --- 角丸 --- */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* --- タイポ --- */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+  --fs-4xl: 44px;
+  --fs-5xl: 56px;
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.75;
 }
 
 * {
@@ -45,9 +91,34 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* スクロールバー */
+/* --- フォーカス（全インタラクティブ要素） --- */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus,
+input:focus,
+textarea:focus,
+select:focus,
+a:focus {
+  outline: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* --- スクロールバー --- */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -55,15 +126,34 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg);
 }
 
-/* フォーム要素のスタイル */
-input::placeholder {
-  color: var(--text-secondary);
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
 
-input[type="text"]:focus {
-  outline: none;
+/* --- フォーム --- */
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* --- セレクション --- */
+::selection {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+/* --- アニメーション --- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
